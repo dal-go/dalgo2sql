@@ -7,7 +7,7 @@ import (
 	"crypto/sha256"
 	"database/sql"
 	"encoding/hex"
-	"encoding/json"
+	json "encoding/json/v2"
 	"errors"
 	"fmt"
 	"math"
@@ -396,7 +396,7 @@ func (s *sqliteProtectedSession) prepare(ctx context.Context, op access.Protecte
 			Target string
 			Exists bool
 			Data   map[string]any
-		}{op.CanonicalTarget(), present, data})
+		}{op.CanonicalTarget(), present, data}, json.Deterministic(true))
 		if err != nil || len(encoded) > 8<<20 {
 			return "", unsupportedSQLite()
 		}

@@ -2,7 +2,7 @@ package dalgo2sql
 
 import (
 	"database/sql/driver"
-	"encoding/json"
+	json "encoding/json/v2"
 	"fmt"
 	"math"
 	"reflect"

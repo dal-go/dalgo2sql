@@ -2,7 +2,7 @@ package dalgo2sql
 
 import (
 	"context"
-	"encoding/json"
+	json "encoding/json/v2"
 	"errors"
 	"flag"
 	"fmt"
@@ -628,7 +628,10 @@ func TestPostgresJoinErrorFixtures(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			var want struct{ Category, Path string }
+			var want struct {
+				Category string `json:"category"`
+				Path     string `json:"path"`
+			}
 			if err := json.Unmarshal(contents, &want); err != nil {
 				t.Fatal(err)
 			}

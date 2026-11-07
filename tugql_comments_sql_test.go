@@ -2,7 +2,7 @@ package dalgo2sql
 
 import (
 	"crypto/sha256"
-	"encoding/json"
+	json "encoding/json/v2"
 	"fmt"
 	"os"
 	"strings"
