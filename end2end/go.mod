@@ -7,9 +7,9 @@ toolchain go1.27.4
 replace github.com/dal-go/dalgo2sql => ./../
 
 require (
-	github.com/dal-go/dalgo v0.104.3-0.20261201100404-9774060631db
+	github.com/dal-go/dalgo v0.104.3
 	github.com/dal-go/dalgo2sql v0.9.6 // No version as we alway replace it with local version
-	github.com/go-sql-driver/mysql v1.10.2
+	github.com/go-sql-driver/mysql v1.11.0
 	github.com/mattn/go-sqlite3 v1.14.53
 	github.com/microsoft/go-mssqldb v1.12.0
 	github.com/sijms/go-ora/v3 v3.0.1
