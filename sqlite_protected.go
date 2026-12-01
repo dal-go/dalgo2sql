@@ -7,7 +7,8 @@ import (
 	"crypto/sha256"
 	"database/sql"
 	"encoding/hex"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	json "encoding/json/v2"
 	"errors"
 	"fmt"
 	"math"
@@ -206,7 +207,7 @@ func (s *sqliteProtectedSession) evidence(ctx context.Context) ([]access.Protect
 				}
 				prepared = sqlitePrepared{operation: op, evidence: access.ProtectedEvidence{OperationID: op.ID(), CanonicalTarget: op.CanonicalTarget(), PreparationError: failed}}
 			}
-			encoded, _ := json.Marshal(prepared.evidence)
+			encoded, _ := json.Marshal(prepared.evidence, jsonv1.DefaultOptionsV1())
 			totalBytes += len(encoded)
 			if totalBytes > 8<<20 {
 				return nil, unsupportedSQLite()
@@ -396,7 +397,7 @@ func (s *sqliteProtectedSession) prepare(ctx context.Context, op access.Protecte
 			Target string
 			Exists bool
 			Data   map[string]any
-		}{op.CanonicalTarget(), present, data})
+		}{op.CanonicalTarget(), present, data}, jsonv1.DefaultOptionsV1(), json.Deterministic(true))
 		if err != nil || len(encoded) > 8<<20 {
 			return "", unsupportedSQLite()
 		}

@@ -2,7 +2,8 @@ package dalgo2sql
 
 import (
 	"database/sql/driver"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	json "encoding/json/v2"
 	"fmt"
 	"math"
 	"reflect"
@@ -771,12 +772,12 @@ func isSQLNumber(value any) bool {
 }
 
 func normalizedNumber(value any) (float64, error) {
-	encoded, err := json.Marshal(value)
+	encoded, err := json.Marshal(value, jsonv1.DefaultOptionsV1())
 	if err != nil {
 		return 0, fmt.Errorf("unsupported portable number: %w", err)
 	}
 	var number float64
-	if err := json.Unmarshal(encoded, &number); err != nil {
+	if err := json.Unmarshal(encoded, &number, jsonv1.DefaultOptionsV1()); err != nil {
 		return 0, fmt.Errorf("unsupported portable number: %w", err)
 	}
 	return number, nil
