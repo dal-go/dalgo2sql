@@ -7,7 +7,7 @@ toolchain go1.27.4
 replace github.com/dal-go/dalgo2sql => ./../
 
 require (
-	github.com/dal-go/dalgo v0.104.3
+	github.com/dal-go/dalgo v0.105.0
 	github.com/dal-go/dalgo2sql v0.9.6 // No version as we alway replace it with local version
 	github.com/go-sql-driver/mysql v1.11.0
 	github.com/mattn/go-sqlite3 v1.14.53
@@ -17,7 +17,7 @@ require (
 
 require (
 	filippo.io/edwards25519 v1.2.0 // indirect
-	github.com/RoaringBitmap/roaring/v2 v2.30.0 // indirect
+	github.com/RoaringBitmap/roaring/v2 v2.32.1 // indirect
 	github.com/bits-and-blooms/bitset v1.29.0 // indirect
 	github.com/dal-go/record v0.1.6-0.20261201094123-a7001b3b931a // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect
@@ -44,5 +44,5 @@ require (
 	modernc.org/libc v1.80.1 // indirect
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.12.1 // indirect
-	modernc.org/sqlite v1.63.0 // indirect
+	modernc.org/sqlite v1.64.0 // indirect
 )
