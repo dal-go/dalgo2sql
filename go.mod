@@ -2,20 +2,20 @@ module github.com/dal-go/dalgo2sql
 
 go 1.27.0
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 //replace github.com/dal-go/dalgo => ../dalgo
 
 require (
 	github.com/DATA-DOG/go-sqlmock v1.5.2
-	github.com/dal-go/dalgo v0.105.1
+	github.com/dal-go/dalgo v0.105.2
 	github.com/dal-go/record v0.1.6-0.20261201094123-a7001b3b931a
 	github.com/georgysavva/scany/v2 v2.1.4
 	modernc.org/sqlite v1.64.0
 )
 
 require (
-	github.com/RoaringBitmap/roaring/v2 v2.32.1 // indirect
+	github.com/RoaringBitmap/roaring/v2 v2.33.3 // indirect
 	github.com/bits-and-blooms/bitset v1.29.0 // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect
 	github.com/google/uuid v1.6.0 // indirect
