@@ -20,8 +20,8 @@ github.com/bits-and-blooms/bitset v1.29.0 h1:xq4g46l2NlweICLMDJ8LiyrZJQJTeC2Q0b3
 github.com/bits-and-blooms/bitset v1.29.0/go.mod h1:7hO7Gc7Pp1vODcmWvKMRA9BNmbv6a/7QIWpPxHddWR8=
 github.com/cockroachdb/cockroach-go/v2 v2.2.0 h1:/5znzg5n373N/3ESjHF5SMLxiW4RKB05Ql//KWfeTFs=
 github.com/cockroachdb/cockroach-go/v2 v2.2.0/go.mod h1:u3MiKYGupPPjkn3ozknpMUpxPaNLTFWAya419/zv6eI=
-github.com/dal-go/dalgo v0.105.0 h1:wIq3jqODGrZ+Pj6nixBJAfpHVInn7gb2ep9sQ4R02Bg=
-github.com/dal-go/dalgo v0.105.0/go.mod h1:/ZIyaHFcAu70PHXf8QUlHN9e1qHuUCGESUYfvD1xnrE=
+github.com/dal-go/dalgo v0.105.1 h1:txSXM7ymOMaAVOvAqLOqo/FKlgW1WvOQfoCn1wJHaek=
+github.com/dal-go/dalgo v0.105.1/go.mod h1:/ZIyaHFcAu70PHXf8QUlHN9e1qHuUCGESUYfvD1xnrE=
 github.com/dal-go/record v0.1.6-0.20261201094123-a7001b3b931a h1:2Nx+YDFp67QSudMeLX/W/G5tWrP1tk5+H7ANR4pdK3E=
 github.com/dal-go/record v0.1.6-0.20261201094123-a7001b3b931a/go.mod h1:8yuL/qjLpoIv+SGjw9MHcZFv5VRAq5+4sWCqmpC0iVM=
 github.com/dustin/go-humanize v1.1.0 h1:dbKTrvD0klcbBV/h4AWJdMuZogJACoMlvWIWZ5b2xWg=
