@@ -7,7 +7,7 @@ toolchain go1.27.5
 replace github.com/dal-go/dalgo2sql => ./../
 
 require (
-	github.com/dal-go/dalgo v0.105.4
+	github.com/dal-go/dalgo v0.105.5
 	github.com/dal-go/dalgo2sql v0.9.6 // No version as we alway replace it with local version
 	github.com/go-sql-driver/mysql v1.11.0
 	github.com/mattn/go-sqlite3 v1.14.55
@@ -17,7 +17,7 @@ require (
 
 require (
 	filippo.io/edwards25519 v1.2.0 // indirect
-	github.com/RoaringBitmap/roaring/v2 v2.33.3 // indirect
+	github.com/RoaringBitmap/roaring/v2 v2.34.0 // indirect
 	github.com/bits-and-blooms/bitset v1.29.0 // indirect
 	github.com/dal-go/record v0.1.6-0.20261201094123-a7001b3b931a // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect
@@ -34,7 +34,7 @@ require (
 	github.com/shopspring/decimal v1.4.0 // indirect
 	github.com/stretchr/testify v1.12.1 // indirect
 	github.com/strongo/random v0.0.3 // indirect
-	github.com/strongo/validation v0.0.20 // indirect
+	github.com/strongo/validation v0.0.21 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
 	golang.org/x/crypto v0.55.0 // indirect
 	golang.org/x/sys v0.49.0 // indirect
