@@ -3,6 +3,7 @@ package sqlite
 import (
 	"database/sql"
 	"errors"
+	"fmt"
 	"testing"
 )
 
@@ -114,66 +115,41 @@ func TestOpenTestDb_TableSchemas(t *testing.T) {
 	}
 }
 
-func TestOpenTestDb_OpenError(t *testing.T) {
-	// Save and restore originals
-	origOpen := openSQLiteDB
-	origFatal := fatalf
-	defer func() { openSQLiteDB = origOpen; fatalf = origFatal }()
-
-	// Stub to return error
-	openSQLiteDB = func(dataSourceName string) (*sql.DB, error) {
-		return nil, errors.New("forced open error")
-	}
-
-	// Capture fatalf without failing the test
-	called := false
-	var gotMsg string
-	fatalf = func(t *testing.T, format string, args ...any) {
-		called = true
-		gotMsg = "open"
-		// do not call t.Fatalf here to avoid failing the test
-	}
-
-	db := OpenTestDb(t)
-	if db != nil {
-		t.Fatalf("expected nil db on open error, got: %v", db)
-	}
-	if !called || gotMsg != "open" {
-		t.Fatalf("expected fatalf to be called for open error, called=%v msg=%q", called, gotMsg)
-	}
-}
-
-func TestOpenTestDb_ExecError(t *testing.T) {
-	// Save and restore originals
-	origOpen := openSQLiteDB
-	origExec := executeSql
-	origFatal := fatalf
-	defer func() { openSQLiteDB = origOpen; executeSql = origExec; fatalf = origFatal }()
-
-	// Real open to reach exec phase
-	openSQLiteDB = func(dataSourceName string) (*sql.DB, error) {
-		return origOpen(dataSourceName)
-	}
-
-	// Stub exec to fail on first call
-	executeSql = func(db *sql.DB, query string) (sql.Result, error) {
-		return nil, errors.New("forced exec error")
-	}
-
-	// Capture fatalf without failing the test
-	called := false
-	var gotMsg string
-	fatalf = func(t *testing.T, format string, args ...any) {
-		called = true
-		gotMsg = "exec"
-		// do not call t.Fatalf here to avoid failing the test
-	}
-
-	db := OpenTestDb(t)
-	if db != nil {
-		t.Fatalf("expected nil db on exec error, got: %v", db)
-	}
-	if !called || gotMsg != "exec" {
-		t.Fatalf("expected fatalf to be called for exec error, called=%v msg=%q", called, gotMsg)
+func TestOpenTestDbErrors(t *testing.T) {
+	for _, stage := range []string{"open", "exec"} {
+		t.Run(stage, func(t *testing.T) {
+			failure := errors.New("forced " + stage + " error")
+			open := func(driver, dsn string) (*sql.DB, error) {
+				if stage == "open" {
+					return nil, failure
+				}
+				db, err := sql.Open(driver, dsn)
+				if err != nil {
+					t.Fatal(err)
+				}
+				t.Cleanup(func() { _ = db.Close() })
+				return db, nil
+			}
+			exec := func(*sql.DB, string, ...any) (sql.Result, error) {
+				if stage == "open" {
+					t.Fatal("executed SQL after open failed")
+				}
+				return nil, failure
+			}
+			var messages []string
+			report := func(format string, args ...any) {
+				messages = append(messages, fmt.Sprintf(format, args...))
+			}
+			if db := openTestDb(report, open, exec); db != nil {
+				t.Fatalf("expected nil database, got %v", db)
+			}
+			want := "sql.Exec: Error: forced exec error\n"
+			if stage == "open" {
+				want = "sql.Open : Error : forced open error\n"
+			}
+			if len(messages) != 1 || messages[0] != want {
+				t.Fatalf("reported %q, want %q", messages, want)
+			}
+		})
 	}
 }
