@@ -7,22 +7,14 @@ import (
 	_ "github.com/mattn/go-sqlite3"
 )
 
-var openSQLiteDB = func(dataSourceName string) (*sql.DB, error) {
-	return sql.Open("sqlite3", dataSourceName)
-}
-
-var executeSql = func(db *sql.DB, query string) (sql.Result, error) {
-	return db.Exec(query)
-}
-
-var fatalf = func(t *testing.T, format string, args ...any) {
-	t.Fatalf(format, args...)
-}
-
 func OpenTestDb(t *testing.T) *sql.DB {
-	db, err := openSQLiteDB("file::memory:?cache=shared")
+	return openTestDb(t.Fatalf, sql.Open, (*sql.DB).Exec)
+}
+
+func openTestDb(fatalf func(string, ...any), open func(string, string) (*sql.DB, error), exec func(*sql.DB, string, ...any) (sql.Result, error)) *sql.DB {
+	db, err := open("sqlite3", "file::memory:?cache=shared")
 	if err != nil {
-		fatalf(t, "sql.Open : Error : %s\n", err)
+		fatalf("sql.Open : Error : %s\n", err)
 		return nil
 	}
 	batch := []string{
@@ -31,9 +23,9 @@ func OpenTestDb(t *testing.T) *sql.DB {
 		"CREATE TABLE NonExistingKind (ID VARCHAR(10) PRIMARY KEY, StringProp TEXT, IntegerProp INT);",
 	}
 	for _, b := range batch {
-		_, err = executeSql(db, b)
+		_, err = exec(db, b)
 		if err != nil {
-			fatalf(t, "sql.Exec: Error: %s\n", err)
+			fatalf("sql.Exec: Error: %s\n", err)
 			return nil
 		}
 	}

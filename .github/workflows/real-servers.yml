@@ -38,7 +38,12 @@ jobs:
           cache-dependency-path: end2end/go.sum
       - name: Recordset reads on DataTug's SQLite driver
         working-directory: end2end
-        run: go test -count=1 -v -run '^TestMattnSQLite' .
+        run: go test -count=1 -v -coverpkg=./... -coverprofile="${{ runner.temp }}/go-coverage.out" ./...
+      - name: Require full Go coverage in the end2end module
+        uses: sneat-co/cicd/actions/check-go-coverage@bc0a0e07e6506cce293f0709bd7d2d9cb49f0155
+        with:
+          module: end2end
+          profile: ${{ runner.temp }}/go-coverage.out
 
   mysql:
     name: MySQL 8.4
